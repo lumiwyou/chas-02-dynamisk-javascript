@@ -92,6 +92,11 @@ const experienceList = document.querySelector("#experienceList");
 
 async function laddaCV() {
     const cvResponse = await fetch("./cv.json");
+
+    if (!cvResponse.ok) {
+        throw new Error(cvResponse.status);
+    }
+
     const cvData = await cvResponse.json();
 
     cvData.utbildning.forEach((education) => {
@@ -149,52 +154,74 @@ async function laddaCV() {
 const reposList = document.querySelector("#reposList");
 
 async function laddaRepos() {
-    reposList.innerHTML = "";
+    try {
+        reposList.innerHTML = "";
 
-    const GH_API_ENDPOINT = "https://api.github.com/users/lumiwyou/repos"
+        const GH_API_ENDPOINT = "https://api.github.com/users/lumiwyou/repos"
 
-    const reposResponse = await fetch(GH_API_ENDPOINT);
-    const reposData = await reposResponse.json();
+        const reposResponse = await fetch(GH_API_ENDPOINT);
 
-    let col = 0;
-    let rowElement = "";
-    const maxCol = 2;
-    reposData.forEach((repo) => {
-        if(rowElement == "") {
-            rowElement = document.createElement("div");
-            rowElement.classList.add("row");
-        }
-        if(col == maxCol) {
-            // Push
-            reposList.appendChild(rowElement);
-
-            // Reset new
-            rowElement = document.createElement("div");
-            rowElement.classList.add("row");
-            col = 0;
+        if (!reposResponse.ok) {
+            throw new Error(reposResponse.status);
         }
 
-        const colElement = document.createElement("div");
-        colElement.classList.add("project-card");
-        colElement.innerHTML = `
-        <h4>${repo.name}</h4>
-        <p>
-            ${repo.description}
-        </p>
-        <p><span class="bold">Tech stack :
-            </span>${repo.language}</p>
-        <div class="links">
-            <div class="link-item">
-                <img src="img/icon/github.svg" alt>
-                <a href="${repo.html_url}">View Code</a>
-            </div>
-        </div>s
-        `
-        rowElement.appendChild(colElement);
+        const reposData = await reposResponse.json();
 
-        col++;
-    });
+        let col = 0;
+        let rowElement = "";
+        const maxCol = 2;
+        reposData.forEach((repo) => {
+            if(rowElement == "") {
+                rowElement = document.createElement("div");
+                rowElement.classList.add("row");
+            }
+            if(col == maxCol) {
+                // Push
+                reposList.appendChild(rowElement);
+
+                // Reset new
+                rowElement = document.createElement("div");
+                rowElement.classList.add("row");
+                col = 0;
+            }
+
+            const colElement = document.createElement("div");
+            colElement.classList.add("project-card");
+            colElement.innerHTML = `
+            <h4>${repo.name}</h4>
+            <p>
+                ${repo.description}
+            </p>
+            <p><span class="bold">Tech stack :
+                </span>${repo.language}</p>
+            <div class="links">
+                <div class="link-item">
+                    <img src="img/icon/github.svg" alt>
+                    <a href="${repo.html_url}">View Code</a>
+                </div>
+            </div>s
+            `
+            rowElement.appendChild(colElement);
+
+            col++;
+        });
+    } catch (exc) {
+        throw new Error(exc);
+    }
 }
 
-laddaCV();
-laddaRepos();
+const loadingScreen = document.querySelector("#loading-screen");
+
+async function laddaAllt () {
+    try {
+        reposList.style.display = "none";
+        await Promise.all([laddaCV(), laddaRepos()]);
+        loadingScreen.style.display = "none";
+    } catch (exception) {
+        loadingScreen.innerHTML = `<p>${exception}</p>`;
+    } finally {
+        reposList.style.display = "flex";
+    }
+}
+
+laddaAllt();
