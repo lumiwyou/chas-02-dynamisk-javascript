@@ -17,6 +17,9 @@
         <title>Pavan MG's Portfolio</title>
     </head>
     <body>
+        <div id="loading-screen" class="loading-screen">
+            <p>Loading page data ... </p>
+        </div>
         <div id="ooga" class="ooga" hidden="true" onclick="oogaCaught()">
             
         </div>
@@ -102,91 +105,12 @@
                                 of static files: HTML/CSS/JS.
                             </p>
                             <h2>Work Experience</h2>
-                            <div class="cards">
-                                <div class="card">
-                                    <div class="title">
-                                        <h3>Junior Web Developer</h3>
-                                        <p class="tag">Full time</p>
-                                    </div>
-                                    <div class="details">
-                                        <div class="organization">
-                                            <img src="img/icon/company.svg" alt>
-                                            <p>Dr. Rajkumar's Learning App</p>
-                                        </div>
-                                        <div class="location">
-                                            <img src="img/icon/location.svg"
-                                                alt>
-                                            <p>Bengaluru</p>
-                                        </div>
-                                        <div class="period">
-                                            <img src="img/icon/period.svg" alt>
-                                            <p>Sep 2021 - Dev 2021</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card">
-                                    <div class="title">
-                                        <h3>Web Development Intern</h3>
-                                        <p class="tag">Internship</p>
-                                    </div>
-                                    <div class="details">
-                                        <div class="organization">
-                                            <img src="img/icon/company.svg" alt>
-                                            <p>IonPixelz Web Solutions</p>
-                                        </div>
-                                        <div class="location">
-                                            <img src="img/icon/location.svg"
-                                                alt>
-                                            <p>Bengaluru</p>
-                                        </div>
-                                        <div class="period">
-                                            <img src="img/icon/period.svg" alt>
-                                            <p>Sep 2021 - Dev 2021</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card">
-                                    <div class="title">
-                                        <h3>SEO / SEM Specialist</h3>
-                                        <p class="tag">Internship</p>
-                                    </div>
-                                    <div class="details">
-                                        <div class="organization">
-                                            <img src="img/icon/company.svg" alt>
-                                            <p>HAAPS</p>
-                                        </div>
-                                        <div class="location">
-                                            <img src="img/icon/location.svg"
-                                                alt>
-                                            <p>Bengaluru</p>
-                                        </div>
-                                        <div class="period">
-                                            <img src="img/icon/period.svg" alt>
-                                            <p>Sep 2021 - Dev 2021</p>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="cards" id="experienceList">
+                                <!-- Laddas in dynamiskt -->
                             </div>
                             <h2>Education</h2>
-                            <div class="cards">
-                                <div class="card">
-                                    <div class="title">
-                                        <h3>Bachelor in Electronics &
-                                            Communication</h3>
-                                        <p class="tag">Full time</p>
-                                    </div>
-                                    <div class="details">
-                                        <div class="organization">
-                                            <img src="img/icon/company.svg" alt>
-                                            <p>Bangalore Instutute of
-                                                Technology</p>
-                                        </div>
-                                        <div class="period">
-                                            <img src="img/icon/period.svg" alt>
-                                            <p>Aug 2015 - Dev 2020</p>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="cards" id="educationList">
+                                <!-- Laddas in dynamiskt -->
                             </div>
                         </div>
                     </div>
@@ -237,149 +161,7 @@
                     <div class="content-column">
                         <h2>Projects</h2>
                         <p>Things I've built so far</p>
-                        <div class="projects-grid">
-                            <div class="row">
-                                <div class="project-card">
-                                    <img src="img/project.jpg" alt>
-                                    <h4>Project Tile goes here</h4>
-                                    <p>
-                                        This is sample project description
-                                        random things are here in description
-                                        This is sample project lorem ipsum
-                                        generator for dummy content
-                                    </p>
-                                    <p><span class="bold">Tech stack :
-                                        </span>HTML , JavaScript, SASS,
-                                        React</p>
-                                    <div class="links">
-                                        <div class="link-item">
-                                            <img src="img/icon/link.svg" alt>
-                                            <a>Live Preview</a>
-                                        </div>
-                                        <div class="link-item">
-                                            <img src="img/icon/github.svg" alt>
-                                            <a>View Code</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="project-card">
-                                    <img src="img/project.jpg" alt>
-                                    <h4>Project Tile goes here</h4>
-                                    <p>
-                                        This is sample project description
-                                        random things are here in description
-                                        This is sample project lorem ipsum
-                                        generator for dummy content
-                                    </p>
-                                    <p><span class="bold">Tech stack :
-                                        </span>HTML , JavaScript, SASS,
-                                        React</p>
-                                    <div class="links">
-                                        <div class="link-item">
-                                            <img src="img/icon/link.svg" alt>
-                                            <a>Live Preview</a>
-                                        </div>
-                                        <div class="link-item">
-                                            <img src="img/icon/github.svg" alt>
-                                            <a>View Code</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="project-card">
-                                    <img src="img/project.jpg" alt>
-                                    <h4>Project Tile goes here</h4>
-                                    <p>
-                                        This is sample project description
-                                        random things are here in description
-                                        This is sample project lorem ipsum
-                                        generator for dummy content
-                                    </p>
-                                    <p><span class="bold">Tech stack :
-                                        </span>HTML , JavaScript, SASS,
-                                        React</p>
-                                    <div class="links">
-                                        <div class="link-item">
-                                            <img src="img/icon/link.svg" alt>
-                                            <a>Live Preview</a>
-                                        </div>
-                                        <div class="link-item">
-                                            <img src="img/icon/github.svg" alt>
-                                            <a>View Code</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="project-card">
-                                    <img src="img/project.jpg" alt>
-                                    <h4>Project Tile goes here</h4>
-                                    <p>
-                                        This is sample project description
-                                        random things are here in description
-                                        This is sample project lorem ipsum
-                                        generator for dummy content
-                                    </p>
-                                    <p><span class="bold">Tech stack :
-                                        </span>HTML , JavaScript, SASS,
-                                        React</p>
-                                    <div class="links">
-                                        <div class="link-item">
-                                            <img src="img/icon/link.svg" alt>
-                                            <a>Live Preview</a>
-                                        </div>
-                                        <div class="link-item">
-                                            <img src="img/icon/github.svg" alt>
-                                            <a>View Code</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="project-card">
-                                    <img src="img/project.jpg" alt>
-                                    <h4>Project Tile goes here</h4>
-                                    <p>
-                                        This is sample project description
-                                        random things are here in description
-                                        This is sample project lorem ipsum
-                                        generator for dummy content
-                                    </p>
-                                    <p><span class="bold">Tech stack :
-                                        </span>HTML , JavaScript, SASS,
-                                        React</p>
-                                    <div class="links">
-                                        <div class="link-item">
-                                            <img src="img/icon/link.svg" alt>
-                                            <a>Live Preview</a>
-                                        </div>
-                                        <div class="link-item">
-                                            <img src="img/icon/github.svg" alt>
-                                            <a>View Code</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="project-card">
-                                    <img src="img/project.jpg" alt>
-                                    <h4>Project Tile goes here</h4>
-                                    <p>
-                                        This is sample project description
-                                        random things are here in description
-                                        This is sample project lorem ipsum
-                                        generator for dummy content
-                                    </p>
-                                    <p><span class="bold">Tech stack :
-                                        </span>HTML , JavaScript, SASS,
-                                        React</p>
-                                    <div class="links">
-                                        <div class="link-item">
-                                            <img src="img/icon/link.svg" alt>
-                                            <a>Live Preview</a>
-                                        </div>
-                                        <div class="link-item">
-                                            <img src="img/icon/github.svg" alt>
-                                            <a>View Code</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="projects-grid" id="reposList">
                         </div>
                     </div>
                 </div>
