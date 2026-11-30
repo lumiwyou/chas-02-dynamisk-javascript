@@ -2,7 +2,7 @@
 
 Lumi Hyväri <<lumi.hyvari@gmail.com>>
 
-Live-sida https://chas-u01-portfoliosida.lumi-hyvari.workers.dev/
+Live-sida https://chas-u02-dynamisk-javascript.lumi-hyvari.workers.dev/
 
 ## Datans väg
 > Följ ett anrop till GitHubs API från början till slut. Vad skickas, vad kommer tillbaka, och vad gör din kod med svaret innan något syns på skärmen?
