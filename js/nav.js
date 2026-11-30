@@ -90,7 +90,7 @@ function oogaCaught() {
 const educationList = document.querySelector("#educationList");
 const experienceList = document.querySelector("#experienceList");
 
-async function laddaCV() {
+async function loadCV() {
     const cvResponse = await fetch("./cv.json");
 
     if (!cvResponse.ok) {
@@ -153,7 +153,7 @@ async function laddaCV() {
 
 const reposList = document.querySelector("#reposList");
 
-async function laddaRepos() {
+async function loadRepositories() {
     try {
         reposList.innerHTML = "";
 
@@ -199,7 +199,7 @@ async function laddaRepos() {
                     <img src="img/icon/github.svg" alt>
                     <a href="${repo.html_url}">View Code</a>
                 </div>
-            </div>s
+            </div>
             `
             rowElement.appendChild(colElement);
 
@@ -212,10 +212,10 @@ async function laddaRepos() {
 
 const loadingScreen = document.querySelector("#loading-screen");
 
-async function laddaAllt () {
+async function loadAll () {
     try {
         reposList.style.display = "none";
-        await Promise.all([laddaCV(), laddaRepos()]);
+        await Promise.all([loadCV(), loadRepositories()]);
         loadingScreen.style.display = "none";
     } catch (exception) {
         loadingScreen.innerHTML = `<p>${exception}</p>`;
@@ -224,4 +224,25 @@ async function laddaAllt () {
     }
 }
 
-laddaAllt();
+loadAll();
+
+const themeToggleBtn = document.querySelector("#theme-toggle-btn");
+const rootElement = document.documentElement;
+
+// Flips the theme from current theme (is{Scheme}Theme)
+themeToggleBtn.addEventListener("click", () => {
+    let flipToDark = rootElement.classList.contains("theme-light");
+    let flipToLight = rootElement.classList.contains("theme-dark");
+
+    // Default to flip to dark
+    if(!flipToDark && !flipToLight) {
+        flipToDark = true;
+    }
+
+    rootElement.classList.add(flipToDark ? "theme-dark" : "theme-light");
+    rootElement.classList.remove(flipToDark ? "theme-light" : "theme-dark");
+
+    localStorage.setItem("preferred-theme", flipToDark ? "theme-dark" : "theme-light");
+
+    themeToggleBtn.innerHTML = `${flipToLight ? "Dark" : "Light"} mode`
+});
