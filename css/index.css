@@ -23,6 +23,10 @@
   --card-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.19);
   --tag-bg: #d7ffe0;
   --tag-text: #018c0f;
+
+  --magic-btn-border: #641959;
+  --magic-btn-text: var(--magic-btn-border);
+  --magic-btn-bg: #df6fce;
 }
 
 html.theme-dark {
@@ -34,19 +38,10 @@ html.theme-dark {
   --card-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.55);
   --tag-bg: #163820;
   --tag-text: #6ee787;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root:not(.theme-light) {
-    --bg-surface: #191919;
-    --text-heading: #cccccc;
-    --text-body: #a7a7a7;
-    --text-muted: #888888;
-    --border-subtle: #2e2e2e;
-    --card-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.55);
-    --tag-bg: #163820;
-    --tag-text: #6ee787;
-  }
+  --magic-btn-border: #df6fce;
+  --magic-btn-text: var(--magic-btn-border);
+  --magic-btn-bg: #641959;
 }
 
 html {
@@ -527,5 +522,12 @@ body {
   background-color: var(--tag-bg);
   color: var(--tag-text);
   border: 1px solid var(--tag-text);
+  padding:1em;
+}
+
+.magic-btn {
+  border: 1px solid var(--magic-btn-border);
+  background-color: var(--magic-btn-bg);
+  color: var(--magic-btn-text);
   padding:1em;
 }
