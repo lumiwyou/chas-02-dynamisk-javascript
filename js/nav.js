@@ -229,20 +229,17 @@ loadAll();
 const themeToggleBtn = document.querySelector("#theme-toggle-btn");
 const rootElement = document.documentElement;
 
-// Flips the theme from current theme (is{Scheme}Theme)
 themeToggleBtn.addEventListener("click", () => {
-    let flipToDark = rootElement.classList.contains("theme-light");
-    let flipToLight = rootElement.classList.contains("theme-dark");
+    const savedTheme = sessionStorage.getItem("preferred-theme");
+    const isCurrentlyDark = savedTheme
+        ? savedTheme === "theme-dark"
+        : rootElement.classList.contains("theme-dark");
 
-    // Default to flip to dark
-    if(!flipToDark && !flipToLight) {
-        flipToDark = true;
-    }
+    const nextTheme = isCurrentlyDark ? "theme-light" : "theme-dark";
 
-    rootElement.classList.add(flipToDark ? "theme-dark" : "theme-light");
-    rootElement.classList.remove(flipToDark ? "theme-light" : "theme-dark");
+    rootElement.classList.remove("theme-dark", "theme-light");
+    rootElement.classList.add(nextTheme);
 
-    localStorage.setItem("preferred-theme", flipToDark ? "theme-dark" : "theme-light");
-
-    themeToggleBtn.innerHTML = `${flipToLight ? "Dark" : "Light"} mode`
+    sessionStorage.setItem("preferred-theme", nextTheme);
+    themeToggleBtn.textContent = nextTheme === "theme-dark" ? "Light mode" : "Dark mode";
 });
