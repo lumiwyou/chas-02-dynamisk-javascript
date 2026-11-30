@@ -508,3 +508,15 @@ body {
     color: #a7a7a7;
   }
 }
+
+.ooga {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  height: 100px;
+  width: 100px;
+  background-color: red;
+  left: 0;
+  top: 0;
+  transform: translate3d(0, 0, 0);
+}
