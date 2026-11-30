@@ -522,20 +522,9 @@ body {
 }
 
 .loading-screen {
-  position: fixed;
-  inset: 0;
   width: 100vw;
   height: 100dvh;
-  z-index: 999;
-  background-color: white;
-  /* display: flex; */
+  display: flex;
   align-items: center;
   justify-content: center;
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  .loading-screen {
-    background-color: #191919;
-  }
 }
