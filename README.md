@@ -22,6 +22,10 @@ Fälten `aria-expanded` och `aria-controls` användes för mobilmeny-knappen. [n
 - Det saknas `alt` för bilder.
 - Inget Lighthouse-test genomfördes för denna webbsida.
 
+### The Ooga
+
+The Ooga var en extradetalj som lades till.
+
 ### Styrkor och brister
 
 I detta projekt användes en tydlig layout, flera responsiva regler och separata filer för javascript-kod och styling. En bättre git-commit historik hade varit önskat. Sedan behöver webbsidan testas i Lighthouse för tillgänglighetsmeriter, och flera webbläsare för att se om den fungerar korrekt.
