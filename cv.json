@@ -1,0 +1,67 @@
+{
+    "namn": "Lumi Hyväri",
+    "utbildning": [
+        {
+            "skola": "LBS Borås",
+            "typ": "gymnasium",
+            "tid": "Heltid",
+            "program": "Systemutveckling",
+            "period": {
+                "start": "2018",
+                "slut": "2021"
+            }
+        },
+        {
+            "skola": "Komvux Borås",
+            "typ": "komvux",
+            "tid": "Heltid",
+            "program": "Komvux",
+            "period": {
+                "start": "2024",
+                "slut": "2024"
+            }
+        },
+        {
+            "skola": "Arena Utbildning",
+            "typ": "komvux",
+            "tid": "Heltid",
+            "program": "Komvux",
+            "period": {
+                "start": "2025",
+                "slut": "2025"
+            }
+        }
+    ],
+    "arbete": [
+        {
+            "företag": "Transcom AB",
+            "anställning": "Kundtjänst",
+            "typ": "Fast anställning",
+            "period": {
+                "start": "2022",
+                "slut": "2023"
+            },
+            "plats": "Borås"
+        },
+        {
+            "företag": "Bilzema Ab",
+            "anställning": "Kundtjänst",
+            "typ": "Påhitt",
+            "period": {
+                "start": "2067",
+                "slut": "2100"
+            },
+            "plats": "L'a Outer Rim"
+        },
+        {
+            "företag": "Loogle",
+            "anställning": "Regional Overlord",
+            "typ": "Påhitt",
+            "period": {
+                "start": "2101",
+                "slut": "2532"
+            },
+            "plats": "L'a Outer Rim"
+        }
+    ]
+}
