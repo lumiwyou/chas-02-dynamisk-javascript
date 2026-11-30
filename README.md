@@ -86,3 +86,5 @@ Om Github-API:n svarar långsamt så syns en `loadingScreen`. Om det blir fel s�
 > Om du använt dem: till vad, och vad ändrade du i det som genererades?
 
 - Jag använde AI-verktyg för att göra om fixerade färgvärden i `./css/index.css` till CSS-variabler. Detta eftersom det finns ingen mening i att göra det manuellt. Jag granskade stilkoden och den fungerade som den skulle.
+
+- Ett bugg uppstår i Ooga-koden om användaren klickar på `magic-btn` flera gånger. Detta eftersom nya instanser av `ooga()` skapas vilket fördubblar hur många gånger per tick som färg och position-värdena förändras vilket resulterar i en ökad hastighet av the Ooga! Denna bugg behåller jag eftersom den är rolig. Denna hade kunnat fixas med hjälp av en *mutex semaphore* som låser Ooga-funktionerna till en instans.
