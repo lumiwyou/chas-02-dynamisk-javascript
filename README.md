@@ -1,34 +1,58 @@
-# Pawans Portfolio
+# Reflektion för U02
 
-## Reflektion
-### Skiss till Kod
-Jag började med att utgå från Pawans Figma-skiss och delade upp sidan i delar som återkommer: hero, resentation och erfarenhet, teknikstackar, projekt, kontakt och sidfot.  Dessa element lade jag in i [index.html](index.html) som `<section>`-element med egna ID:n. [css/index.css](./css/index.css) innehåller stilkoden för `index.css`. Jag använde bland annat centrerade innehållsytor (`div.section-content`,`div.section-column`), kort, bilder, och en gradient för att återskapa skissens hierarki. En utmaning var att få korten att fungera på mindre skärmar utan xy-overflowing. Därmed ändras layouten vid två brytpunkter.
+Lumi Hyväri <<lumi.hyvari@gmail.com>>
 
-### Semantik
-Jag använder mig av semantiska html-taggar såsom `header`, `nav`, `main`, `section` och `footer` för sidans huvuddelar. `button` används för att öppna mobilmenyn. `div` används som wrappers för layout, kort och grupper som inte har egna semantiska betydelser. Däremot finns det förbättringar kvar:
-- Kontaktdelen börjar med nya `h1` rubriker trots att sidan redan har en huvudrubrik. Detta orsakar problematik för sidläsare som behöver tolka en tydlig struktur.
-- Projektlänkar saknar fungerande `href`-taggar.
+## Datans väg
+> Följ ett anrop till GitHubs API från början till slut. Vad skickas, vad kommer tillbaka, och vad gör din kod med svaret innan något syns på skärmen?
 
-### Layout
-Jag använder mig av flexbox för layout av header, hero, och projektkortens innehåll där elementen behöver placeras och justeras längs en axis. Grid används för uppgifternas metadata i erfarenhetskorten då informationen passar redan i kolumner. CSS:en är mobile first där media queries anpassar till desktop. 
+### HTTP-kommunikationen: request till response
 
-- Vid 800px ändras t.ex. projektens rader.
-- Vid 600px staplas innehåll och mobilmeny-knappen visas.
+![GitHub API GET request](./001-gh-api-get.png)
 
-### Tillgänglighet
-Fälten `aria-expanded` och `aria-controls` användes för mobilmeny-knappen. [nav.js](./js/nav.js) uppdaterar menyernas öppna/stängda lägen så att de visas efter knapptryck. Sedan finns det förbättringar som saknas.
+1. Först skickar `./js/api.js` en `HTTP GET request` till API-endpoint:en `https://api.github.com/users/lumiwyou/repos`
+2. Som svar skickar fjärrservern repo-datan för användaren `lumiwyou` i en `response`.
 
-- Det saknas `aria-label` för länkar.
-- Det saknas `alt` för bilder.
-- Inget Lighthouse-test genomfördes för denna webbsida.
+![Response-data](./002-response.png)
 
-### The Ooga
+3. Denna `response` sparas i `reposResponse` och valideras med `!reposResponse.ok`, om det uppstod fel (annan statuskod än 200) så upplyses detta till förälder-funktionen med `throw`.
 
-The Ooga var en extradetalj som lades till.
+4. Sedan parserar vi JSON-datan från `response` med `.json()`-metoden.
 
-### Styrkor och brister
+### Enumererar repo-datan och skapar rader med kolumner/projektkort
 
-I detta projekt användes en tydlig layout, flera responsiva regler och separata filer för javascript-kod och styling. En bättre git-commit historik hade varit önskat. Sedan behöver webbsidan testas i Lighthouse för tillgänglighetsmeriter, och flera webbläsare för att se om den fungerar korrekt.
+![Kod](./003-iterering-och-rader.png) 
 
-### Länk till webbsidan
-https://pawans-portfolio.rf.gd/?i=1
+5. Sedan så enumererar vi datan repo-för-repo med `.forEach()`-metoden.
+
+> Vårt mål är att skapa rader med högst `maxCol` projektkort.
+
+6. För varje `repo` kontrollerar vi om den nuvarande raden `rowElement` är tom. Om den är tom så är det början av itereringen och i så fall skapar vi en ny rad.
+
+7. Därefter kontrollerar vi om nuvarande projektkortet `col` har nått sitt högsta tillåtna antal i raden `maxCol` med en if-statement. Om så ska raden sparas till listan med repositories i HTML-strukturen `#reposList` med `.appendChild()`-metoden och sedan återställs variabeln `rowElement` med `.createElement()` som skapar ett nytt DOM-objekt.
+
+### Nytt projektkort
+
+![Kod](./004-nytt-projektkort.png) 
+
+8. Sedan fortsätter koden med att skapa ett nytt projektkort `colElement` med `.createElement` och lägger sedan till all repo-information innuti `.innerHTML` i en HTML-struktur.
+
+9. Sedan så läggs projektkortet till i raden `rowElement` och itereringen fortsätter.
+
+## Två datakällor
+> Ditt CV kommer från en JSON-fil du själv skrivit, dina projekt från GitHubs API. Vad skiljer källorna åt för din kod?
+
+## DOM och händelser
+> Hur bygger du om sidan när datan kommit in? Vilka händelser lyssnar du på, och varför just där?
+
+## Markup du inte skrivit för hand
+> Hur såg du till att det JavaScript genererar blev lika semantiskt och tillgängligt som det du skrev själv i u01?
+
+## Temaväxlingen
+> Hur löste du ljust och mörkt läge med CSS-variabler? Vad hade blivit svårare om du satt färgerna direkt i JavaScript?
+
+## När det inte går som tänkt
+> Vad händer i din kod om GitHub svarar långsamt, svarar med fel, eller svarar med en tom lista? Vad ser besökaren då?
+
+## Styrkor och brister
+> Vad blev bra, och vad skulle du bygga om med mer tid?
+AI-verktyg. Om du använt dem: till vad, och vad ändrade du i det som genererades?
